@@ -1,7 +1,8 @@
 {
-  "name": "Jamstacks starter",
-  "description": "A neutral Next.js foundation for Jamstacks websites.",
-  "domain": "",
+  "name": "Clear Skies Window Cleaning",
+  "description": "Streak-free window and gutter cleaning across Denver, with residential and commercial plans, water-fed poles up to three storeys and a clear height and safety policy.",
+  "domain": "next-windows-clear.jamstacks.net",
+  "timeZone": "America/Denver",
   "jamstacks": {
     "siteId": "",
     "cdnUrl": "https://cdn.jamstacks.net"

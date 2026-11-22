@@ -1,0 +1,22 @@
+{
+  "templateId": "next-windows-clear",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "fullPage": false,
+  "captures": [
+    {
+      "mode": "light",
+      "sha256": "5b05633797c5a7cce67132e4e68735c0c773e2eec37298c0c2eecf1fd367b53f",
+      "file": "jamstacks/home-light.jpg",
+      "bytes": 184315
+    },
+    {
+      "mode": "dark",
+      "sha256": "494eb4e90134b4da99597e5b9892a439f54db82accacfbc885dec9f3c969db39",
+      "file": "jamstacks/home-dark.jpg",
+      "bytes": 154275
+    }
+  ]
+}

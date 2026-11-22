@@ -1,112 +1,761 @@
 @import 'tailwindcss';
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* ==========================================================================
+   Clear Skies Window Cleaning — "Bronze sash and Front Range sky"
+   Light palette: "morning glass"
+   Dark palette: "dusk tower" (distinct dusk glass with warm lit windows)
+   ========================================================================== */
+
 :root {
-  --bg: #f7f8fa;
-  --surface: #ffffff;
-  --text: #172033;
-  --muted: #526078;
-  --accent: #2457a7;
-  --accent-ink: #2457a7;
-  --on-accent: #ffffff;
-  --line: #c7cfdb;
-  --focus: #2457a7;
-  --map-filter: none;
+  --sky: #EAF3FA;
+  --sky-low: #F7F4EC;
+  --glass: #D3E7F1;
+  --glass-edge: #A9CDE0;
+  --surface: #FFFFFF;
+  --ink: #16222E;
+  --muted: #4A5B6A;
+  --primary: #6A4527;
+  --primary-strong: #4F321B;
+  --primary-hover: #4F321B;
+  --primary-bevel: #8F633E;
+  --bronze-frame: #6A4527;
+  --bronze-shadow: #3D2512;
+  --mountain: #7E9BB8;
+  --leaf: #7A8F3A;
+  --link: #56361D;
+  --on-primary: #FFFFFF;
+  --focus: #19689E;
+  --glass-sheen: rgba(255, 255, 255, 0.28);
+  --glass-sheen-soft: rgba(255, 255, 255, 0.14);
+  --lit-glow: rgba(243, 199, 122, 0);
+  --lit-window: #D3E7F1;
+  --brick-fill: #C98B6B;
+  --brick-shade: #AE6F50;
+  --stone-fill: #E6DFD1;
+  --cloud-fill: #FFFFFF;
+  --dust-haze: rgba(164, 152, 136, 0.34);
+  --prism-1: #E8735A;
+  --prism-2: #F2B33D;
+  --prism-3: #7CC48A;
+  --prism-4: #4FA3D9;
+  --prism-5: #8A6CCF;
+  --prism-opacity: 1;
+  --footer-bg: #152130;
+  --footer-surface: #1E2E42;
+  --footer-ink: #E9F0F6;
+  --footer-muted: #A9B8C7;
+  --header-bg: rgba(234, 243, 250, 0.92);
   color-scheme: light;
 }
+
 @media (prefers-color-scheme: dark) {
- :root:not(.light) {
-  --bg: #141923;
-  --surface: #1e2633;
-  --text: #f1f5fa;
-  --muted: #b5c2d5;
-  --accent: #2457a7;
-  --accent-ink: #a9cbff;
-  --on-accent: #ffffff;
-  --line: #61708a;
-  --focus: #a9cbff;
-  --map-filter: grayscale(.4) brightness(.8);
-  color-scheme: dark;
- }
+  :root:not(.light) {
+    --sky: #0F1824;
+    --sky-low: #1A1E28;
+    --glass: #1C2C3D;
+    --glass-edge: #34506A;
+    --surface: #141F2B;
+    --ink: #E9F0F6;
+    --muted: #A5B4C2;
+    --primary: #8C5C33;
+    --primary-strong: #B07A48;
+    --primary-hover: #754B27;
+    --primary-bevel: #C6915D;
+    --bronze-frame: #8C5C33;
+    --bronze-shadow: #4D3018;
+    --mountain: #2B3E55;
+    --leaf: #9DB35A;
+    --link: #8CC8EE;
+    --on-primary: #FFFFFF;
+    --focus: #7CC6F2;
+    --glass-sheen: rgba(255, 255, 255, 0.11);
+    --glass-sheen-soft: rgba(255, 255, 255, 0.05);
+    --lit-glow: rgba(243, 199, 122, 0.28);
+    --lit-window: #3E3930;
+    --brick-fill: #5D3C31;
+    --brick-shade: #482D24;
+    --stone-fill: #2A3542;
+    --cloud-fill: #26394F;
+    --dust-haze: rgba(112, 126, 144, 0.34);
+    --prism-opacity: 0.8;
+    --footer-bg: #0B121B;
+    --footer-surface: #141F2B;
+    --footer-ink: #E9F0F6;
+    --footer-muted: #A5B4C2;
+    --header-bg: rgba(15, 24, 36, 0.92);
+    color-scheme: dark;
+  }
 }
+
 :root.dark {
-  --bg: #141923;
-  --surface: #1e2633;
-  --text: #f1f5fa;
-  --muted: #b5c2d5;
-  --accent: #2457a7;
-  --accent-ink: #a9cbff;
-  --on-accent: #ffffff;
-  --line: #61708a;
-  --focus: #a9cbff;
-  --map-filter: grayscale(.4) brightness(.8);
+  --sky: #0F1824;
+  --sky-low: #1A1E28;
+  --glass: #1C2C3D;
+  --glass-edge: #34506A;
+  --surface: #141F2B;
+  --ink: #E9F0F6;
+  --muted: #A5B4C2;
+  --primary: #8C5C33;
+  --primary-strong: #B07A48;
+  --primary-hover: #754B27;
+  --primary-bevel: #C6915D;
+  --bronze-frame: #8C5C33;
+  --bronze-shadow: #4D3018;
+  --mountain: #2B3E55;
+  --leaf: #9DB35A;
+  --link: #8CC8EE;
+  --on-primary: #FFFFFF;
+  --focus: #7CC6F2;
+  --glass-sheen: rgba(255, 255, 255, 0.11);
+  --glass-sheen-soft: rgba(255, 255, 255, 0.05);
+  --lit-glow: rgba(243, 199, 122, 0.28);
+  --lit-window: #3E3930;
+  --brick-fill: #5D3C31;
+  --brick-shade: #482D24;
+  --stone-fill: #2A3542;
+  --cloud-fill: #26394F;
+  --dust-haze: rgba(112, 126, 144, 0.34);
+  --prism-opacity: 0.8;
+  --footer-bg: #0B121B;
+  --footer-surface: #141F2B;
+  --footer-ink: #E9F0F6;
+  --footer-muted: #A5B4C2;
+  --header-bg: rgba(15, 24, 36, 0.92);
   color-scheme: dark;
 }
 
 @theme {
   --color-*: initial;
-  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --radius-ui: .375rem;
+  --font-display: 'Funnel Display Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Reddit Sans Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'Reddit Mono Variable', ui-monospace, SFMono-Regular, monospace;
+  --radius-ui: 0.1875rem;
 }
+
 @theme inline {
-  --color-bg: var(--bg);
+  --color-sky: var(--sky);
+  --color-sky-low: var(--sky-low);
+  --color-glass: var(--glass);
+  --color-glass-edge: var(--glass-edge);
   --color-surface: var(--surface);
-  --color-ink: var(--text);
+  --color-ink: var(--ink);
   --color-muted: var(--muted);
-  --color-accent: var(--accent);
-  --color-accent-ink: var(--accent-ink);
-  --color-on-accent: var(--on-accent);
-  --color-line: var(--line);
+  --color-primary: var(--primary);
+  --color-primary-strong: var(--primary-strong);
+  --color-primary-bevel: var(--primary-bevel);
+  --color-on-primary: var(--on-primary);
+  --color-mountain: var(--mountain);
+  --color-leaf: var(--leaf);
+  --color-link: var(--link);
+  --color-footer-bg: var(--footer-bg);
+  --color-footer-surface: var(--footer-surface);
+  --color-footer-ink: var(--footer-ink);
+  --color-footer-muted: var(--footer-muted);
 }
+
 :root {
   --measure: 42rem;
   --jamstacks-font-family: var(--font-sans);
-  --jamstacks-color-text: var(--text);
+  --jamstacks-color-text: var(--ink);
   --jamstacks-color-background: var(--surface);
-  --jamstacks-color-primary: var(--accent);
-  --jamstacks-color-border: var(--line);
+  --jamstacks-color-primary: var(--primary);
+  --jamstacks-color-border: var(--glass-edge);
   --jamstacks-color-muted: var(--muted);
-  --jamstacks-color-link: var(--accent-ink);
+  --jamstacks-color-link: var(--link);
   --jamstacks-border-radius: var(--radius-ui);
   --jamstacks-control-height: 2.75rem;
   --jamstacks-spacing: 1rem;
   --jamstacks-form-max-width: 40rem;
-  --jamstacks-toggle-color: var(--text);
-  --jamstacks-toggle-dark-color: var(--text);
-  --jamstacks-toggle-border: var(--line);
+  --jamstacks-toggle-color: var(--ink);
+  --jamstacks-toggle-dark-color: var(--ink);
+  --jamstacks-toggle-border: var(--glass-edge);
   --jamstacks-toggle-background: var(--surface);
   --jamstacks-toggle-dark-background: var(--surface);
   --jamstacks-toggle-focus-color: var(--focus);
 }
+
 @layer base {
-  html { background: var(--bg); color: var(--text); font-family: var(--font-sans); scroll-padding-top: 1.5rem; }
-  body { margin: 0; line-height: 1.6; }
-  main { min-height: 65vh; }
-  a { text-underline-offset: .2em; }
-  a:hover { text-decoration: underline; }
-  button { cursor: pointer; }
-  :focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
-  [aria-current="page"] { text-decoration: underline; }
+  html {
+    background: var(--sky);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    scroll-padding-top: 5.5rem;
+  }
+
+  body {
+    margin: 0;
+    line-height: 1.6;
+    overflow-x: clip;
+  }
+
+  main {
+    min-height: 65vh;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+    line-height: 1.08;
+  }
+
+  a {
+    text-underline-offset: 0.22em;
+  }
+
+  a:hover {
+    text-decoration: underline;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+  }
 }
-@utility wrap { width: min(100% - 2rem, 72rem); margin-inline: auto; }
+
+@utility wrap {
+  width: min(100% - 2rem, 78rem);
+  margin-inline: auto;
+}
+
 @layer components {
-  .button { display: inline-flex; align-items: center; justify-content: center; min-height: 2.75rem; padding: .6rem 1.2rem; border: 1px solid var(--accent); border-radius: var(--radius-ui); background: var(--accent); color: var(--on-accent); font-weight: 600; text-decoration: none; }
-  .button:hover { text-decoration: underline; }
-  .button-quiet { background: var(--surface); color: var(--accent-ink); border-color: var(--line); }
-  .text-link { color: var(--accent-ink); text-decoration: underline; }
-  .eyebrow { font-size: .8rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
-  .skip-link { position: absolute; left: 1rem; top: -8rem; padding: .75rem; z-index: 200; background: var(--surface); }
-  .skip-link:focus { top: 1rem; }
+  /* Buttons — bronze anodised primary with guaranteed >=4.5:1 white text in both modes */
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.85rem;
+    padding: 0.65rem 1.35rem;
+    border: 2px solid var(--primary);
+    border-radius: var(--radius-ui);
+    background: var(--primary);
+    color: var(--on-primary);
+    font-family: var(--font-sans);
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    text-decoration: none;
+    box-shadow: inset 0 1px 0 var(--primary-bevel), 0 2px 0 var(--bronze-shadow);
+    transition: background-color 150ms ease, border-color 150ms ease, transform 150ms ease;
+  }
+
+  .button:hover {
+    background: var(--primary-hover);
+    border-color: var(--primary-hover);
+    text-decoration: none;
+  }
+
+  .button:active {
+    transform: translateY(1px);
+  }
+
+  .button-outline {
+    background: var(--surface);
+    color: var(--ink);
+    border: 2px solid var(--bronze-frame);
+    box-shadow: none;
+  }
+
+  .button-outline:hover {
+    background: var(--glass);
+    border-color: var(--primary-strong);
+    color: var(--ink);
+  }
+
+  .button-quiet {
+    background: var(--surface);
+    color: var(--link);
+    border: 1.5px solid var(--glass-edge);
+    box-shadow: none;
+  }
+
+  .button-quiet:hover {
+    background: var(--glass);
+    border-color: var(--primary-strong);
+    color: var(--ink);
+  }
+
+  .text-link {
+    color: var(--link);
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+  }
+
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .mono-label {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -8rem;
+    padding: 0.75rem 1rem;
+    z-index: 200;
+    background: var(--surface);
+    color: var(--ink);
+    border: 2px solid var(--bronze-frame);
+    font-weight: 600;
+  }
+
+  .skip-link:focus {
+    top: 1rem;
+  }
+
+  /* Bronze sash architectural frame with brushed-metal texture & two-tone bevel */
+  .bronze-sash {
+    position: relative;
+    border: 8px solid var(--bronze-frame);
+    background-color: var(--bronze-frame);
+    box-shadow:
+      inset 1px 1px 0 var(--primary-bevel),
+      inset -1px -1px 0 var(--bronze-shadow),
+      0 14px 32px -22px rgba(15, 24, 36, 0.45);
+  }
+
+  .bronze-sash::before {
+    content: "";
+    position: absolute;
+    inset: -8px;
+    pointer-events: none;
+    border: 8px solid transparent;
+    background:
+      repeating-linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0.04) 0 1px,
+        transparent 1px 4px
+      ) border-box;
+    -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+  }
+
+  /* Reflective glass pane — subtle diagonal sheen + hairline prism glint on hover/focus */
+  .glass-pane {
+    position: relative;
+    background-color: var(--glass);
+    background-image: linear-gradient(
+      124deg,
+      transparent 0% 34%,
+      var(--glass-sheen) 34% 40%,
+      transparent 40% 44%,
+      var(--glass-sheen-soft) 44% 47.5%,
+      transparent 47.5% 100%
+    );
+    box-shadow: inset 0 0 0 1px var(--glass-edge);
+    transition: background-color 180ms ease, box-shadow 180ms ease;
+  }
+
+  .glass-pane-surface {
+    position: relative;
+    background-color: var(--surface);
+    background-image: linear-gradient(
+      124deg,
+      transparent 0% 37%,
+      var(--glass-sheen-soft) 37% 42%,
+      transparent 42% 45.5%,
+      var(--glass-sheen-soft) 45.5% 47.5%,
+      transparent 47.5% 100%
+    );
+    box-shadow: inset 0 0 0 1px var(--glass-edge);
+  }
+
+  .glass-pane-interactive {
+    transition: box-shadow 180ms ease, transform 180ms ease;
+  }
+
+  .glass-pane-interactive::after {
+    content: "";
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline: 0;
+    block-size: 2px;
+    opacity: 0;
+    pointer-events: none;
+    background: linear-gradient(
+      90deg,
+      var(--prism-1) 0% 20%,
+      var(--prism-2) 20% 40%,
+      var(--prism-3) 40% 60%,
+      var(--prism-4) 60% 80%,
+      var(--prism-5) 80% 100%
+    );
+    transition: opacity 180ms ease;
+  }
+
+  .glass-pane-interactive:hover::after,
+  .glass-pane-interactive:focus-within::after {
+    opacity: var(--prism-opacity);
+  }
+
+  /* Hairline prismatic spectrum edge (hairlines and glints ONLY — never a fill) */
+  .prism-hairline {
+    display: block;
+    block-size: 2px;
+    inline-size: 100%;
+    opacity: var(--prism-opacity);
+    background: linear-gradient(
+      90deg,
+      var(--prism-1) 0% 20%,
+      var(--prism-2) 20% 40%,
+      var(--prism-3) 40% 60%,
+      var(--prism-4) 60% 80%,
+      var(--prism-5) 80% 100%
+    );
+  }
+
+  /* Anodised bronze sign plaque for phone hours, contact info & insurance */
+  .bronze-plaque {
+    position: relative;
+    border: 4px solid var(--bronze-frame);
+    background: var(--surface);
+    box-shadow:
+      inset 0 0 0 1px var(--glass-edge),
+      inset 0 2px 0 var(--primary-bevel);
+  }
+
+  /* Outlined glass numerals for "How a visit runs" */
+  .glass-numeral {
+    font-family: var(--font-display);
+    font-weight: 700;
+    line-height: 0.9;
+    color: var(--glass);
+    -webkit-text-stroke: 2.25px var(--primary-strong);
+    paint-order: stroke fill;
+  }
+
+  /* Sliding sash toggle for Residential / Commercial plans */
+  .sash-toggle {
+    display: inline-grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border: 4px solid var(--bronze-frame);
+    background: var(--bronze-frame);
+    gap: 4px;
+    box-shadow: inset 0 1px 0 var(--primary-bevel);
+  }
+
+  .sash-toggle-btn {
+    padding: 0.6rem 1.25rem;
+    min-height: 2.75rem;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    background: var(--surface);
+    color: var(--ink);
+    border: 0;
+    transition: background-color 160ms ease, color 160ms ease;
+  }
+
+  .sash-toggle-btn[aria-pressed="true"] {
+    background: var(--primary);
+    color: var(--on-primary);
+  }
+
+  .sash-toggle-btn:hover:not([aria-pressed="true"]) {
+    background: var(--glass);
+  }
+
+  /* Plan sash-slide transition when switching audiences */
+  @keyframes sashSlideIn {
+    from {
+      opacity: 0.45;
+      transform: translateX(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  .sash-panel-enter {
+    animation: sashSlideIn 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
 }
-.map iframe { width: 100%; min-height: 20rem; border: 0; filter: var(--map-filter); }
-.enquiry__host { display: block; }
-.enquiry__status { margin-top: 1rem; color: var(--muted); }
-.enquiry[data-state="present"] > .enquiry__status { display: none; }
+
+/* ==========================================================================
+   Responsive Header Navigation (single <nav>, native popover on narrow screens)
+   ========================================================================== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  border-top: 5px solid var(--bronze-frame);
+  border-bottom: 1.5px solid var(--glass-edge);
+  background: var(--header-bg);
+  backdrop-filter: blur(10px);
+}
+
+.site-nav-trigger {
+  anchor-name: --site-nav-btn;
+}
+
+.site-nav-panel {
+  position: fixed;
+  inset: auto;
+  inset-block-start: 4.5rem;
+  inset-block-start: anchor(--site-nav-btn bottom);
+  inset-inline-end: 1rem;
+  inline-size: min(86dvw, 21rem);
+  max-block-size: calc(100dvh - 5.5rem);
+  margin-block-start: 0.5rem;
+  padding: 1rem;
+  border: 6px solid var(--bronze-frame);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 18px 40px -16px rgba(15, 24, 36, 0.5);
+  overflow: auto;
+}
+
+.site-nav-panel:not(:is(:popover-open, .\:popover-open, .is-open)) {
+  display: none;
+}
+
+.site-nav-panel:is(:popover-open, .\:popover-open, .is-open) {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.site-nav-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.5rem;
+  padding: 0.35rem 0.6rem;
+  font-weight: 500;
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+}
+
+.site-nav-link:hover {
+  color: var(--link);
+  text-decoration: none;
+  border-bottom-color: var(--glass-edge);
+}
+
+.site-nav-link[aria-current="page"] {
+  font-weight: 700;
+  color: var(--ink);
+  border-bottom: 2.5px solid var(--primary-strong);
+  text-decoration: none;
+}
+
+@media (min-width: 64rem) {
+  .site-nav-trigger {
+    display: none;
+  }
+
+  .site-nav-panel,
+  .site-nav-panel:not(:is(:popover-open, .\:popover-open, .is-open)) {
+    position: static;
+    inset: auto;
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    inline-size: auto;
+    max-block-size: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    overflow: visible;
+  }
+}
+
+/* ==========================================================================
+   Sliding Sash FAQ Accordion (<details> + modern ::details-content animation)
+   ========================================================================== */
+.sash-faq details {
+  border: 2px solid var(--bronze-frame);
+  background: var(--surface);
+  box-shadow: inset 0 1px 0 var(--primary-bevel);
+}
+
+.sash-faq details + details {
+  margin-top: 0.75rem;
+}
+
+.sash-faq summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  cursor: pointer;
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.sash-faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.sash-faq summary::before {
+  content: "";
+  inline-size: 0.75rem;
+  block-size: 0.75rem;
+  flex-shrink: 0;
+  border-right: 2.5px solid var(--primary-strong);
+  border-bottom: 2.5px solid var(--primary-strong);
+  transform: rotate(-45deg);
+}
+
+.sash-faq details[open] > summary {
+  background: var(--glass);
+  border-bottom: 1.5px solid var(--glass-edge);
+}
+
+.sash-faq details[open] > summary::before {
+  transform: rotate(45deg);
+}
+
+.sash-faq details::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+
+.sash-faq details:not([open])::details-content {
+  block-size: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sash-faq summary::before {
+    transition: transform 0.2s ease;
+  }
+
+  .sash-faq details::details-content {
+    transition: block-size, content-visibility, display;
+    transition-duration: 0.25s;
+    transition-timing-function: ease-in-out;
+    transition-behavior: allow-discrete;
+  }
+}
+
+/* Use the same preference and explicit theme classes as the site palette. */
+.hero-photo {
+  background-image: var(--hero-photo-light);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) .hero-photo {
+    background-image: var(--hero-photo-dark);
+  }
+}
+
+:root.dark .hero-photo {
+  background-image: var(--hero-photo-dark);
+}
+
+/* ==========================================================================
+   Jamstacks Hosted Form States
+   ========================================================================== */
+.enquiry__host {
+  display: block;
+}
+
+.enquiry__status {
+  margin-top: 1rem;
+  color: var(--muted);
+}
+
+.enquiry[data-state="present"] > .enquiry__status {
+  display: none;
+}
+
+/* ==========================================================================
+   Reduced Motion & Forced Colors
+   ========================================================================== */
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
 }
+
+@media (forced-colors: active) {
+  .site-nav-link[aria-current="page"] {
+    border-bottom-color: Highlight;
+  }
+  .bronze-sash,
+  .bronze-plaque {
+    border-color: CanvasText;
+  }
+}
+
+/* ==========================================================================
+   Print Styles — plain ink on white, art hidden except wordmark, tables shown
+   ========================================================================== */
 @media print {
-  nav, .skip-link, .enquiry, button { display: none !important; }
-  html { background: white; color: black; }
-  a { color: inherit; }
+  header nav,
+  .site-nav-trigger,
+  .skip-link,
+  .enquiry,
+  .art-hide-print,
+  .no-print,
+  button {
+    display: none !important;
+  }
+
+  html,
+  body,
+  section,
+  footer,
+  .site-header,
+  .bronze-sash,
+  .glass-pane,
+  .glass-pane-surface,
+  .bronze-plaque {
+    background: #FFFFFF !important;
+    background-image: none !important;
+    color: #000000 !important;
+    box-shadow: none !important;
+    border-color: #333333 !important;
+  }
+
+  .site-header {
+    position: static;
+    border-top: 0;
+    border-bottom: 1.5px solid #000;
+  }
+
+  .print-only-table {
+    display: table !important;
+    width: 100%;
+    border-collapse: collapse;
+    margin-block: 1rem;
+  }
+
+  .print-only-table th,
+  .print-only-table td {
+    border: 1px solid #333;
+    padding: 0.4rem 0.6rem;
+    text-align: left;
+    font-size: 0.9rem;
+  }
+
+  a {
+    color: #000000 !important;
+    text-decoration: underline;
+  }
 }

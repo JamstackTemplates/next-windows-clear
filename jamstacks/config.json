@@ -1,0 +1,19 @@
+{
+  "name": "Clear Skies Window Cleaning",
+  "description": "A light, glassy sky-and-bronze theme for window and gutter cleaners: a reflective-pane hero with a water-fed pole, residential and commercial plans etched on window panes, a storey gauge that matches building height to the safe cleaning method, a gutter-run services rail, phone hours with an open-now status and a Jamstacks contact component for quote enquiries.",
+  "tech": "next",
+  "type": "windows",
+  "style": "clear",
+  "internal": false,
+  "components": [
+    "support-form"
+  ],
+  "configFile": "site.config.json",
+  "screenshots": {
+    "light": "jamstacks/home-light.jpg",
+    "dark": "jamstacks/home-dark.jpg",
+    "theme": {
+      "strategy": "media"
+    }
+  }
+}
