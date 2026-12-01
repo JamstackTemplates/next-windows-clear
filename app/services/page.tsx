@@ -20,7 +20,7 @@ import { absoluteUrl } from '../../lib/paths';
 export const metadata: Metadata = {
   title: 'Services',
   description:
-    'Guide prices for interior and exterior window cleaning, storefronts, low-rise offices, gutter clear-outs, downspout flushes and solar panel rinses across Denver.',
+    'Guide prices for interior and exterior window cleaning, storefronts, low-rise offices, gutter clear-outs, downspout flushes and solar panel rinses.',
   alternates: { canonical: absoluteUrl('/services/') },
 };
 
@@ -240,7 +240,7 @@ export default function ServicesPage() {
 
           {/* Print-only full service table */}
           <table className="print-only-table hidden">
-            <caption>Clear Skies Window Cleaning — Guide prices</caption>
+            <caption>{business.name} — Guide prices</caption>
             <thead>
               <tr>
                 <th>Service</th>

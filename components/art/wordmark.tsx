@@ -25,20 +25,22 @@ export function Wordmark({ inverted = false, compact = false }: WordmarkProps) {
           >
             {business.shortName}
           </span>
-          {/* Small cloud tucked cleanly inside the open counter of the capital "C" */}
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 22 14"
-            className={`pointer-events-none absolute ${compact ? 'top-[0.44rem] left-[0.34rem] h-[0.54rem] w-[0.82rem]' : 'top-[0.50rem] left-[0.38rem] h-[0.62rem] w-[0.92rem]'}`}
-          >
-            <path
-              d="M5.5 11.5h10.2a3.3 3.3 0 0 0 .4-6.55 4.6 4.6 0 0 0-8.7-1.2A3.6 3.6 0 0 0 5.5 11.5Z"
-              fill={cloudFill}
-              stroke={inkColor}
-              strokeWidth="1.35"
-              strokeLinejoin="round"
-            />
-          </svg>
+          {/* Small cloud tucked cleanly inside the open counter of a leading capital "C" */}
+          {business.shortName.startsWith('C') ? (
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 22 14"
+              className={`pointer-events-none absolute ${compact ? 'top-[0.44rem] left-[0.34rem] h-[0.54rem] w-[0.82rem]' : 'top-[0.50rem] left-[0.38rem] h-[0.62rem] w-[0.92rem]'}`}
+            >
+              <path
+                d="M5.5 11.5h10.2a3.3 3.3 0 0 0 .4-6.55 4.6 4.6 0 0 0-8.7-1.2A3.6 3.6 0 0 0 5.5 11.5Z"
+                fill={cloudFill}
+                stroke={inkColor}
+                strokeWidth="1.35"
+                strokeLinejoin="round"
+              />
+            </svg>
+          ) : null}
         </span>
       </span>
       {/* Hairline prismatic underline */}

@@ -1,0 +1,437 @@
+{
+  "schema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "name",
+      "description",
+      "headline",
+      "introduction",
+      "email"
+    ],
+    "properties": {
+      "name": {
+        "type": "string",
+        "title": "Website title",
+        "maxLength": 100
+      },
+      "timeZone": {
+        "type": "string",
+        "title": "Time zone",
+        "maxLength": 80,
+        "format": "time-zone",
+        "ui": {
+          "widget": "time-zone"
+        }
+      },
+      "description": {
+        "type": "string",
+        "title": "Search description",
+        "maxLength": 300,
+        "description": "Used in search and link previews.",
+        "ui": {
+          "widget": "textarea"
+        }
+      },
+      "headline": {
+        "type": "string",
+        "title": "Homepage headline",
+        "maxLength": 120,
+        "description": "The main display headline on the homepage."
+      },
+      "introduction": {
+        "type": "string",
+        "title": "Homepage introduction",
+        "maxLength": 320,
+        "description": "Shown beneath the homepage headline and in the footer.",
+        "ui": {
+          "widget": "textarea"
+        }
+      },
+      "email": {
+        "type": "string",
+        "title": "Contact email",
+        "maxLength": 254,
+        "format": "email",
+        "ui": {
+          "autocomplete": "email",
+          "placeholder": "hello@example.com"
+        }
+      },
+      "phone": {
+        "type": "string",
+        "title": "Phone number",
+        "maxLength": 40,
+        "description": "Leave blank to hide phone numbers across the site.",
+        "ui": {
+          "autocomplete": "tel",
+          "placeholder": "(303) 555-0186"
+        }
+      },
+      "serviceArea": {
+        "type": "string",
+        "title": "Service area",
+        "maxLength": 300,
+        "description": "Comma-separated suburbs or towns you cover. Leave blank to hide the service area list.",
+        "ui": {
+          "widget": "textarea",
+          "placeholder": "Denver, Lakewood, Arvada, Golden"
+        }
+      },
+      "hours": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "title": "Phone hours",
+        "description": "Use 24-hour times such as 07:30–17:30. Leave a day blank if you’re closed.",
+        "additionalProperties": false,
+        "properties": {
+          "monday": {
+            "type": "string",
+            "title": "Monday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "07:30–17:30"
+            }
+          },
+          "tuesday": {
+            "type": "string",
+            "title": "Tuesday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "07:30–17:30"
+            }
+          },
+          "wednesday": {
+            "type": "string",
+            "title": "Wednesday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "07:30–17:30"
+            }
+          },
+          "thursday": {
+            "type": "string",
+            "title": "Thursday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "07:30–17:30"
+            }
+          },
+          "friday": {
+            "type": "string",
+            "title": "Friday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "07:30–17:30"
+            }
+          },
+          "saturday": {
+            "type": "string",
+            "title": "Saturday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "08:00–12:00"
+            }
+          },
+          "sunday": {
+            "type": "string",
+            "title": "Sunday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "08:00–12:00"
+            }
+          }
+        }
+      }
+    }
+  },
+  "files": {
+    "app/page.tsx": "ada101cf62d69abf1bb9435d619e67486d38d28e81c51e9869cc41e08454acb1",
+    "app/plans/page.tsx": "f21f1b15ea30de5ee6a1907d93cd33634169efe57b034b56969e5c5f1239c9de",
+    "app/safety/page.tsx": "712401c8ce5f5696d2102de7c809a8c36b96f5a3b74706f5aca73d2a45ed6cc2",
+    "app/services/page.tsx": "08d9407208ea298fda009e0bb9372d71abbf4681feedcf7d037662283585fadb",
+    "components/hero.tsx": "ab9d58c33bb2479f13e4d83693600203ad153f7900ac2b1e943bff98d21df203",
+    "components/home-sections.tsx": "c12aa5a6619e40571316bccf07646e9fec53c46e7b214e65390cd0ad235080ff",
+    "components/site-footer.tsx": "f981db8c9b6fc2c03a5b145534ad5ddd7a0ec9eb584f7eb5a6a4ddd8a90c02ef",
+    "components/storey-gauge-panel.tsx": "04d928144844ceb2b42b65e2f3e95c75725f1622f54196e53b2bb9d38207dafb",
+    "content/business.ts": "a5b6190edca8794070ffe0a647b596e7d272dd1a3343d17a9518dc3ec1fda424",
+    "content/services.ts": "f284584f95b736d05aa703bb2ce7e372482a0200b16b9a98c27afe4a3d259cfe",
+    "site.config.json": "1eff0e2e5d1d64a20053c11868f83ad6e8c1637a8a6e7d07a0159d023c118794"
+  },
+  "bindings": {
+    "name": {
+      "file": "site.config.json",
+      "property": "name"
+    },
+    "timeZone": {
+      "file": "site.config.json",
+      "property": "timeZone"
+    },
+    "description": {
+      "file": "site.config.json",
+      "property": "description"
+    },
+    "headline": {
+      "file": "content/business.ts",
+      "find": "\"Windows so clear you'll check they're still there.\"",
+      "format": "tsValue"
+    },
+    "introduction": {
+      "file": "content/business.ts",
+      "find": "\"Streak-free glass and flowing gutters for Denver homes and storefronts, on a plan or a one-off visit.\"",
+      "format": "tsValue"
+    },
+    "email": {
+      "file": "content/business.ts",
+      "find": "\"hello@clearskieswindows.example\"",
+      "format": "tsValue"
+    },
+    "phone": {
+      "file": "content/business.ts",
+      "find": "\"(303) 555-0186\"",
+      "format": "tsValue"
+    },
+    "serviceArea": {
+      "file": "content/business.ts",
+      "find": "\"Denver, Lakewood, Wheat Ridge, Arvada, Westminster, Englewood, Littleton, Aurora (west of I-225), Golden\"",
+      "format": "tsValue"
+    },
+    "hours": {
+      "file": "content/business.ts",
+      "find": "\"Mo-Fr 07:30–17:30; Sa 08:00–12:00\"",
+      "format": "tsValue",
+      "capture": {
+        "pattern": "Mo-Fr (?<weekday>[^;]+); Sa (?<saturday>[^;]+)",
+        "fields": {
+          "monday": "weekday",
+          "tuesday": "weekday",
+          "wednesday": "weekday",
+          "thursday": "weekday",
+          "friday": "weekday",
+          "saturday": "saturday"
+        }
+      },
+      "project": {
+        "parts": [
+          {
+            "fields": [
+              "hours.monday"
+            ],
+            "prefix": "Mo "
+          },
+          {
+            "fields": [
+              "hours.tuesday"
+            ],
+            "prefix": "Tu "
+          },
+          {
+            "fields": [
+              "hours.wednesday"
+            ],
+            "prefix": "We "
+          },
+          {
+            "fields": [
+              "hours.thursday"
+            ],
+            "prefix": "Th "
+          },
+          {
+            "fields": [
+              "hours.friday"
+            ],
+            "prefix": "Fr "
+          },
+          {
+            "fields": [
+              "hours.saturday"
+            ],
+            "prefix": "Sa "
+          },
+          {
+            "fields": [
+              "hours.sunday"
+            ],
+            "prefix": "Su "
+          }
+        ],
+        "separator": "; "
+      }
+    }
+  },
+  "textReplacements": [
+    {
+      "whenChanged": [
+        "serviceArea"
+      ],
+      "file": "content/business.ts",
+      "find": "\"Streak-free glass and flowing gutters for Denver homes and storefronts, on a plan or a one-off visit.\"",
+      "format": "tsValue",
+      "replace": "Streak-free glass and flowing gutters for homes and storefronts, on a plan or a one-off visit."
+    },
+    {
+      "whenChanged": [
+        "serviceArea"
+      ],
+      "file": "content/business.ts",
+      "find": "\"20-mile radius of Denver Union Station\"",
+      "format": "tsValue",
+      "replace": ""
+    },
+    {
+      "whenChanged": [
+        "serviceArea"
+      ],
+      "file": "content/services.ts",
+      "find": "clear of Front Range dust.",
+      "replace": "clear of seasonal dust."
+    },
+    {
+      "whenChanged": [
+        "serviceArea"
+      ],
+      "file": "app/page.tsx",
+      "find": "Four ways we keep Front Range glass bright",
+      "replace": "Four ways we keep your glass bright"
+    },
+    {
+      "whenChanged": [
+        "serviceArea"
+      ],
+      "file": "app/page.tsx",
+      "find": "a Denver rope-access or lift specialist.",
+      "replace": "a local rope-access or lift specialist."
+    },
+    {
+      "whenChanged": [
+        "serviceArea"
+      ],
+      "file": "app/page.tsx",
+      "find": "Across Denver and nearby suburbs",
+      "replace": "Areas we cover"
+    },
+    {
+      "whenChanged": [
+        "serviceArea"
+      ],
+      "file": "app/page.tsx",
+      "find": "Our crews cover a 20-mile radius of Denver Union Station for bungalows, two-storey homes, townhomes and low-rise commercial storefronts.",
+      "replace": "Our crews cover local homes, townhomes and low-rise commercial storefronts across the areas listed below."
+    },
+    {
+      "whenChanged": [
+        "serviceArea"
+      ],
+      "file": "app/services/page.tsx",
+      "find": "Straightforward guide pricing for Denver homes and small commercial buildings up to three storeys.",
+      "replace": "Straightforward guide pricing for homes and small commercial buildings up to three storeys."
+    },
+    {
+      "whenChanged": [
+        "serviceArea"
+      ],
+      "file": "app/services/page.tsx",
+      "find": "before early Front Range freezes.",
+      "replace": "before early winter freezes."
+    },
+    {
+      "whenChanged": [
+        "serviceArea"
+      ],
+      "file": "app/plans/page.tsx",
+      "find": "if Front Range winds top 25 mph",
+      "replace": "if high winds top 25 mph"
+    },
+    {
+      "whenChanged": [
+        "serviceArea"
+      ],
+      "file": "app/plans/page.tsx",
+      "find": "across Denver&apos;s dusty springs and cottonwood falls",
+      "replace": "across dusty springs and autumn leaf falls"
+    },
+    {
+      "whenChanged": [
+        "serviceArea"
+      ],
+      "file": "app/plans/page.tsx",
+      "find": "Two-storey Denver homes",
+      "replace": "Two-storey homes"
+    },
+    {
+      "whenChanged": [
+        "serviceArea"
+      ],
+      "file": "app/safety/page.tsx",
+      "find": "at the first Front Range thunderhead.",
+      "replace": "at the first sign of lightning."
+    },
+    {
+      "whenChanged": [
+        "serviceArea"
+      ],
+      "file": "app/safety/page.tsx",
+      "find": "Front Range forecasts",
+      "replace": "Local forecasts"
+    },
+    {
+      "whenChanged": [
+        "serviceArea"
+      ],
+      "file": "components/hero.tsx",
+      "find": "while the Front Range reflects in the bronze-framed storefront windows.",
+      "replace": "while the sky reflects in the bronze-framed storefront windows."
+    },
+    {
+      "whenChanged": [
+        "serviceArea"
+      ],
+      "file": "components/home-sections.tsx",
+      "find": "Front Range Service Board",
+      "replace": "Service Area Board"
+    },
+    {
+      "whenChanged": [
+        "serviceArea"
+      ],
+      "file": "components/home-sections.tsx",
+      "find": "our vans travel directly from central Denver to your home or premises.",
+      "replace": "our vans travel directly to your home or premises."
+    },
+    {
+      "whenChanged": [
+        "serviceArea"
+      ],
+      "file": "components/storey-gauge-panel.tsx",
+      "find": "a Denver rope-access or lift crew.",
+      "replace": "a local rope-access or lift crew."
+    },
+    {
+      "whenChanged": [
+        "name"
+      ],
+      "file": "components/site-footer.tsx",
+      "find": "              <p className=\"text-xs text-footer-muted\">\n                Sample website for the Jamstacks gallery — all details are fictitious.\n              </p>\n",
+      "replace": ""
+    },
+    {
+      "whenChanged": [
+        "serviceArea"
+      ],
+      "file": "components/site-footer.tsx",
+      "find": " · Denver, Colorado",
+      "replace": ""
+    }
+  ]
+}

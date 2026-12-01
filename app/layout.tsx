@@ -16,7 +16,7 @@ const ogImage = {
   url: '/og.png',
   width: 1200,
   height: 630,
-  alt: `${business.name} — Window and gutter cleaning in Denver`,
+  alt: `${business.name} — Window and gutter cleaning`,
 };
 
 export const metadata: Metadata = {

@@ -1,5 +1,6 @@
 import type { CSSProperties, ReactNode } from 'react';
 import { business } from '../content/business';
+import { hoursSummaryLine } from '../lib/hours';
 import { asset } from '../lib/paths';
 import { OpenBadge } from './open-badge';
 import { SiteLink } from './site-link';
@@ -74,18 +75,26 @@ function Actions({
 }
 
 function PhoneBar() {
+  const hasHours = business.hours.length > 0;
+  const hasPhone = Boolean(business.phone);
+  if (!hasHours && !hasPhone) return null;
+
   const telHref = `tel:${business.phone.replace(/[^\d+]/g, '')}`;
+  const summary = hasHours ? hoursSummaryLine(business.hours) : '';
+
   return (
     <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-glass-edge pt-4 lg:mt-7">
-      <OpenBadge hours={business.hours} variant="inline" />
-      <span aria-hidden="true" className="text-glass-edge">·</span>
-      <a
-        href={telHref}
-        className="font-mono text-xs font-semibold tracking-wider text-link hover:underline"
-      >
-        {business.phone}
-      </a>
-      <span className="font-mono text-xs text-muted">Mon–Fri 07:30–17:30 · Sat 08:00–12:00</span>
+      {hasHours ? <OpenBadge hours={business.hours} variant="inline" /> : null}
+      {hasHours && hasPhone ? <span aria-hidden="true" className="text-glass-edge">·</span> : null}
+      {hasPhone ? (
+        <a
+          href={telHref}
+          className="font-mono text-xs font-semibold tracking-wider text-link hover:underline"
+        >
+          {business.phone}
+        </a>
+      ) : null}
+      {summary ? <span className="font-mono text-xs text-muted">{summary}</span> : null}
     </div>
   );
 }

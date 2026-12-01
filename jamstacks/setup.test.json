@@ -1,0 +1,22 @@
+{
+  "domain": "bright-pane.example",
+  "values": {
+    "name": "Bright & Élan Window Cleaning",
+    "timeZone": "Europe/London",
+    "description": "Streak-free window and gutter cleaning across Brighton & Hove, with residential and commercial plans, water-fed poles up to three storeys and a clear safety policy.",
+    "headline": "Glass so crisp the sea air feels indoors.",
+    "introduction": "Pure-water window and gutter cleaning for Brighton & Hove homes and storefronts, on a recurring round or a one-off visit.",
+    "email": "hello@bright-pane.example",
+    "phone": "+44 1273 555 0142",
+    "serviceArea": "Brighton, Hove, Portslade, Shoreham-by-Sea, Rottingdean, Saltdean, Lewes",
+    "hours": {
+      "monday": "08:00–17:00",
+      "tuesday": "08:00–17:00",
+      "wednesday": "08:00–17:00",
+      "thursday": "08:00–17:00",
+      "friday": "08:00–16:00",
+      "saturday": "",
+      "sunday": ""
+    }
+  }
+}

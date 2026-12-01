@@ -18,6 +18,14 @@ export function businessStructuredData(
   const image = url ? `${url.replace(/\/$/, '')}/og.png` : undefined;
   const availablePlans = planList.filter(plan => plan.available);
   const availableServices = serviceList.filter(service => service.available);
+  const openingHoursSpecification = business.hours
+    .filter(entry => entry.opens && entry.closes)
+    .map(entry => ({
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: `https://schema.org/${entry.day}`,
+      opens: entry.opens,
+      closes: entry.closes,
+    }));
 
   return {
     '@context': 'https://schema.org',
@@ -25,21 +33,18 @@ export function businessStructuredData(
     name: business.name,
     description: business.introduction,
     email: business.email,
-    telephone: business.phone,
+    ...(business.phone ? { telephone: business.phone } : {}),
     ...(url ? { url } : {}),
     ...(image ? { image } : {}),
-    areaServed: business.areaServed.map(area => ({
-      '@type': 'Place',
-      name: area,
-    })),
-    openingHoursSpecification: business.hours
-      .filter(entry => entry.opens && entry.closes)
-      .map(entry => ({
-        '@type': 'OpeningHoursSpecification',
-        dayOfWeek: `https://schema.org/${entry.day}`,
-        opens: entry.opens,
-        closes: entry.closes,
-      })),
+    ...(business.areaServed.length
+      ? {
+          areaServed: business.areaServed.map(area => ({
+            '@type': 'Place',
+            name: area,
+          })),
+        }
+      : {}),
+    ...(openingHoursSpecification.length ? { openingHoursSpecification } : {}),
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
       name: 'Window and gutter cleaning plans',

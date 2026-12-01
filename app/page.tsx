@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { ClosingCta } from '../components/closing-cta';
 import { Hero } from '../components/hero';
 import { HomeSections, type VisitStep } from '../components/home-sections';
-import { business } from '../content/business';
+import { business, headline } from '../content/business';
 import { absoluteUrl } from '../lib/paths';
 import { businessStructuredData, jsonLd } from '../lib/structured-data';
 
@@ -38,11 +38,9 @@ export default function HomePage() {
     <>
       {/* 1. Hero scene */}
       <Hero>
-        <Hero.Heading>Windows so clear you&apos;ll check they&apos;re still there.</Hero.Heading>
+        <Hero.Heading>{headline}</Hero.Heading>
         <Hero.Photo />
-        <Hero.Subline>
-          Streak-free glass and flowing gutters for Denver homes and storefronts, on a plan or a one-off visit.
-        </Hero.Subline>
+        <Hero.Subline>{business.introduction}</Hero.Subline>
         <Hero.Actions primaryLabel="Ask for a quote" secondaryLabel="See plans" />
         <Hero.PhoneBar />
       </Hero>

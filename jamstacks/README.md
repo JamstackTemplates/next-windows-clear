@@ -25,3 +25,7 @@ After implementing the design, generate light/dark screenshots and their report 
 `tools/template-screenshots/capture.mjs`, then run `node --test jamstacks/config.test.mjs`.
 
 Customer websites can delete this entire directory. Normal tests, builds and the Pages workflow do not read it.
+
+## Website setup
+
+`jamstacks/setup.json` describes the customer setup form and the exact source literals rewritten when a site is created from this template. Run `node --test jamstacks/config.test.mjs` after editing any reviewed file to verify its SHA-256 hash and literals still match.

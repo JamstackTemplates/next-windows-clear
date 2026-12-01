@@ -1,3 +1,4 @@
+import { business } from '../../content/business';
 import { weatherLimits } from '../../content/heights';
 
 interface StoreyGaugeGraphicProps {
@@ -32,7 +33,7 @@ export function StoreyGaugeGraphic({
   return (
     <svg
       role="img"
-      aria-label={`Elevation storey gauge showing Clear Skies cleaning methods up to ${weatherLimits.maxReachStoreys} storeys (${weatherLimits.maxReachFeet} ft) and a dashed stop line above ${weatherLimits.maxReachFeet} ft.`}
+      aria-label={`Elevation storey gauge showing ${business.shortName} cleaning methods up to ${weatherLimits.maxReachStoreys} storeys (${weatherLimits.maxReachFeet} ft) and a dashed stop line above ${weatherLimits.maxReachFeet} ft.`}
       viewBox="0 0 420 520"
       className="block h-auto w-full select-none"
     >

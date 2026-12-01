@@ -14,7 +14,7 @@ import { absoluteUrl } from '../../lib/paths';
 export const metadata: Metadata = {
   title: 'Plans',
   description:
-    'Recurring window and gutter cleaning plans for Denver homes and commercial storefronts, with transparent storey surcharges and flexible rescheduling.',
+    'Recurring window and gutter cleaning plans for homes and commercial storefronts, with transparent storey surcharges and flexible rescheduling.',
   alternates: { canonical: absoluteUrl('/plans/') },
 };
 

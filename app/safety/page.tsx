@@ -15,7 +15,7 @@ import { absoluteUrl } from '../../lib/paths';
 
 export const metadata: Metadata = {
   title: 'Heights & safety',
-  description: `Clear Skies cleans windows and gutters up to ${weatherLimits.maxReachStoreys} storeys (${weatherLimits.maxReachFeet} ft) from the ground, with clear weather, ladder and pure-water rules.`,
+  description: `${business.shortName} cleans windows and gutters up to ${weatherLimits.maxReachStoreys} storeys (${weatherLimits.maxReachFeet} ft) from the ground, with clear weather, ladder and pure-water rules.`,
   alternates: { canonical: absoluteUrl('/safety/') },
 };
 

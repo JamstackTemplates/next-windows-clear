@@ -93,12 +93,14 @@ export function SiteHeader() {
               </ul>
 
               <div className="mt-3 flex flex-col gap-2 border-t border-glass-edge pt-3 lg:mt-0 lg:ml-4 lg:flex-row lg:items-center lg:gap-4 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-4">
-                <a
-                  href={telHref}
-                  className="font-mono text-sm font-medium text-ink no-underline hover:text-link hover:underline"
-                >
-                  {business.phone}
-                </a>
+                {business.phone ? (
+                  <a
+                    href={telHref}
+                    className="font-mono text-sm font-medium text-ink no-underline hover:text-link hover:underline"
+                  >
+                    {business.phone}
+                  </a>
+                ) : null}
                 <SiteLink
                   href="/contact/"
                   className="button min-h-10 px-4 py-2 text-sm"

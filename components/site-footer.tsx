@@ -30,45 +30,53 @@ export function SiteFooter() {
 
             {/* Direct contact & phone hours */}
             <div className="space-y-3">
-              <h2 className="mono-label text-footer-muted">Contact &amp; phone hours</h2>
+              <h2 className="mono-label text-footer-muted">
+                {business.hours.length > 0 ? 'Contact & phone hours' : 'Contact'}
+              </h2>
               <ul className="m-0 list-none space-y-2 p-0 text-sm">
                 <li>
                   <a href={`mailto:${business.email}`} className="break-all text-footer-ink underline decoration-footer-muted hover:text-on-primary">
                     {business.email}
                   </a>
                 </li>
-                <li>
-                  <a href={telHref} className="font-mono text-footer-ink underline decoration-footer-muted hover:text-on-primary">
-                    {business.phone}
-                  </a>
-                </li>
+                {business.phone ? (
+                  <li>
+                    <a href={telHref} className="font-mono text-footer-ink underline decoration-footer-muted hover:text-on-primary">
+                      {business.phone}
+                    </a>
+                  </li>
+                ) : null}
               </ul>
-              <dl className="mt-3 space-y-1 font-mono text-xs text-footer-muted">
-                <div className="flex justify-between gap-4">
-                  <dt>Mon–Fri</dt>
-                  <dd className="text-footer-ink">07:30–17:30</dd>
-                </div>
-                <div className="flex justify-between gap-4">
-                  <dt>Saturday</dt>
-                  <dd className="text-footer-ink">08:00–12:00</dd>
-                </div>
-                <div className="flex justify-between gap-4">
-                  <dt>Sunday</dt>
-                  <dd>Closed</dd>
-                </div>
-              </dl>
+              {business.hours.length > 0 ? (
+                <dl className="mt-3 space-y-1 font-mono text-xs text-footer-muted">
+                  {business.hours.map(entry => (
+                    <div key={entry.day} className="flex justify-between gap-4">
+                      <dt>{entry.day.slice(0, 3)}</dt>
+                      <dd className={entry.opens ? 'text-footer-ink' : undefined}>
+                        {entry.opens && entry.closes ? `${entry.opens}–${entry.closes}` : 'Closed'}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              ) : (
+                <p className="mt-3 text-xs text-footer-muted">By appointment.</p>
+              )}
             </div>
 
             {/* Service area */}
-            <div className="space-y-3">
-              <h2 className="mono-label text-footer-muted">Service area</h2>
-              <p className="text-xs text-footer-muted">{business.serviceRadiusNote}</p>
-              <ul className="m-0 grid list-none grid-cols-2 gap-x-4 gap-y-1 p-0 font-mono text-xs text-footer-ink">
-                {business.areaServed.map(area => (
-                  <li key={area}>{area}</li>
-                ))}
-              </ul>
-            </div>
+            {business.areaServed.length > 0 ? (
+              <div className="space-y-3">
+                <h2 className="mono-label text-footer-muted">Service area</h2>
+                {business.serviceRadiusNote ? (
+                  <p className="text-xs text-footer-muted">{business.serviceRadiusNote}</p>
+                ) : null}
+                <ul className="m-0 grid list-none grid-cols-2 gap-x-4 gap-y-1 p-0 font-mono text-xs text-footer-ink">
+                  {business.areaServed.map(area => (
+                    <li key={area}>{area}</li>
+                  ))}
+                </ul>
+              </div>
+            ) : null}
 
             {/* Pages */}
             <div className="space-y-3">

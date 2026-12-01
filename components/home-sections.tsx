@@ -321,43 +321,55 @@ function AreaAndHoursSection({
   heading: ReactNode;
   intro: ReactNode;
 }) {
+  const hasArea = business.areaServed.length > 0;
+  const hasHours = business.hours.length > 0;
+  if (!hasArea && !hasHours) return null;
+
   return (
     <>
       <GutterDivider className="bg-sky-low" />
       <section className="bg-sky-low py-16 sm:py-20">
-        <div className="wrap grid gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:items-start">
-          {/* Left: Denver service area set as a two-column mono destination board */}
-          <div>
-            <p className="eyebrow">{eyebrow}</p>
-            <h2 className="mt-2 font-display text-[clamp(2rem,4.5vw,3.1rem)] font-light text-ink">
-              {heading}
-            </h2>
-            <p className="mt-3 max-w-xl text-muted">{intro}</p>
+        <div
+          className={`wrap grid gap-10 lg:items-start ${
+            hasArea && hasHours ? 'lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]' : ''
+          }`}
+        >
+          {/* Left: Service area set as a two-column mono destination board */}
+          {hasArea ? (
+            <div>
+              <p className="eyebrow">{eyebrow}</p>
+              <h2 className="mt-2 font-display text-[clamp(2rem,4.5vw,3.1rem)] font-light text-ink">
+                {heading}
+              </h2>
+              <p className="mt-3 max-w-xl text-muted">{intro}</p>
 
-            <div className="bronze-sash mt-6 bg-surface p-6">
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-glass-edge pb-3">
-                <span className="mono-label font-bold text-ink">Front Range Service Board</span>
-                <span className="font-mono text-xs text-muted">{business.serviceRadiusNote}</span>
+              <div className="bronze-sash mt-6 bg-surface p-6">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-glass-edge pb-3">
+                  <span className="mono-label font-bold text-ink">Front Range Service Board</span>
+                  {business.serviceRadiusNote ? (
+                    <span className="font-mono text-xs text-muted">{business.serviceRadiusNote}</span>
+                  ) : null}
+                </div>
+                <ul className="m-0 mt-4 grid list-none grid-cols-1 gap-x-8 gap-y-2.5 p-0 font-mono text-sm sm:grid-cols-2">
+                  {business.areaServed.map((area, index) => (
+                    <li
+                      key={area}
+                      className="flex items-center justify-between border-b border-glass-edge/60 pb-2 text-ink"
+                    >
+                      <span>{area}</span>
+                      <span className="text-xs text-muted">{String(index + 1).padStart(2, '0')}</span>
+                    </li>
+                  ))}
+                </ul>
+                <p className="mt-4 mb-0 text-xs text-muted">
+                  No walk-in shop — our vans travel directly from central Denver to your home or premises.
+                </p>
               </div>
-              <ul className="m-0 mt-4 grid list-none grid-cols-1 gap-x-8 gap-y-2.5 p-0 font-mono text-sm sm:grid-cols-2">
-                {business.areaServed.map((area, index) => (
-                  <li
-                    key={area}
-                    className="flex items-center justify-between border-b border-glass-edge/60 pb-2 text-ink"
-                  >
-                    <span>{area}</span>
-                    <span className="text-xs text-muted">{String(index + 1).padStart(2, '0')}</span>
-                  </li>
-                ))}
-              </ul>
-              <p className="mt-4 mb-0 text-xs text-muted">
-                No walk-in shop — our vans travel directly from central Denver to your home or premises.
-              </p>
             </div>
-          </div>
+          ) : null}
 
           {/* Right: Phone hours bronze plaque */}
-          <HoursPlaque heading="Phone &amp; quote line" />
+          {hasHours ? <HoursPlaque heading="Phone &amp; quote line" /> : null}
         </div>
       </section>
     </>

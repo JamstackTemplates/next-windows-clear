@@ -17,8 +17,8 @@ The `.claude/skills/` folder holds `write-plan` (drafts `plan/PLAN.md`) and `cle
 
 ## Structure and content
 
-`content/business.ts` holds shared business details (name, email, phone, `areaServed`, 7-day phone
-hours and enquiry guidance). Structured collections live in `content/services.ts` (service groups,
+`content/business.ts` holds shared business details (headline, introduction, email, phone, `areaServed`, 7-day phone
+hours and enquiry guidance; `name` and `description` come from `site.config.json`). Structured collections live in `content/services.ts` (service groups,
 services, prices, `seasonal`, `available`), `content/plans.ts` (residential/commercial plans and
 `storeySurcharges`) and `content/heights.ts` (storey height bands and `weatherLimits`). Write
 page-specific copy directly in the route's `app/**/page.tsx` as JSX children of named React

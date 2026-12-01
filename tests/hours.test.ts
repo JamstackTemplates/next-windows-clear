@@ -1,11 +1,19 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { business } from '../content/business.ts';
-import { DAYS, openingLabel, phoneHoursStatus, validateHours, type OpeningHours } from '../lib/hours.ts';
+import {
+  DAYS,
+  hoursSummaryLine,
+  openingLabel,
+  parseOpeningHours,
+  phoneHoursStatus,
+  validateHours,
+  type OpeningHours,
+} from '../lib/hours.ts';
 
 const hours: OpeningHours[] = DAYS.map(day => day === 'Monday' ? { day } : { day, opens: '09:00', closes: '17:00' });
 const at = (date: string, zone = 'America/New_York') => openingLabel(hours, zone, new Date(date));
-const denverPhone = (date: string, zone = 'America/Denver') => phoneHoursStatus(business.hours, zone, new Date(date));
+const denverHours = parseOpeningHours('Mo-Fr 07:30–17:30; Sa 08:00–12:00');
+const denverPhone = (date: string, zone = 'America/Denver') => phoneHoursStatus(denverHours, zone, new Date(date));
 
 test('opening inclusive, closing exclusive; business zone wins over visitor zone', () => {
   assert.equal(at('2026-11-17T13:59:00Z'), 'Closed · opens today at 09:00');
@@ -93,6 +101,14 @@ test('Clear Skies Denver phone hours preserve local clock across March & Novembe
   assert.equal(denverPhone('2026-11-02T14:30:00Z').label, 'Phone lines open now');
   assert.equal(denverPhone('2026-11-03T00:29:00Z').label, 'Phone lines open now');
   assert.equal(denverPhone('2026-11-03T00:30:00Z').label, 'Phone lines closed, opens Tue 07:30');
+});
+
+test('parseOpeningHours and hoursSummaryLine handle ranges, single days and blank schedules', () => {
+  assert.deepEqual(parseOpeningHours(''), []);
+  assert.equal(hoursSummaryLine([]), '');
+  assert.equal(hoursSummaryLine(denverHours), 'Mon–Fri 07:30–17:30 · Sat 08:00–12:00');
+  assert.equal(openingLabel([], 'UTC'), 'See opening hours');
+  assert.equal(phoneHoursStatus([], 'America/Denver').label, 'Phone hours');
 });
 
 test('invalid/incomplete/overnight intervals name the weekday to fix', () => {

@@ -20,6 +20,42 @@ export interface OpeningHours {
   closes?: string;
 }
 
+export function parseOpeningHours(schedule: string): OpeningHours[] {
+  if (!schedule.trim()) return [];
+  const days = ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'];
+  const hours: OpeningHours[] = DAYS.map(day => ({ day }));
+  for (const entry of schedule.split(';')) {
+    const match = /^([A-Za-z]{2})(?:-([A-Za-z]{2}))? (\d{2}:\d{2})[–-](\d{2}:\d{2})$/.exec(entry.trim());
+    if (!match) throw new Error(`Invalid opening hours: ${entry.trim()}`);
+    const [, start, end, opens, closes] = match;
+    const first = days.indexOf(start);
+    const last = days.indexOf(end ?? start);
+    if (first < 0 || last < first) throw new Error(`Invalid opening days: ${entry.trim()}`);
+    for (let day = first; day <= last; day++) {
+      if (hours[day].opens) throw new Error(`Opening hours repeat ${hours[day].day}`);
+      hours[day] = { day: hours[day].day, opens, closes };
+    }
+  }
+  validateHours(hours);
+  return hours;
+}
+
+export function hoursSummaryLine(hours: readonly OpeningHours[]): string {
+  if (!hours.length) return '';
+  const groups: { first: Day; last: Day; opens?: string; closes?: string }[] = [];
+  for (const day of DAYS) {
+    const entry = hours.find(h => h.day === day);
+    if (!entry) continue;
+    const prev = groups.at(-1);
+    if (prev && prev.opens === entry.opens && prev.closes === entry.closes) prev.last = day;
+    else groups.push({ first: day, last: day, opens: entry.opens, closes: entry.closes });
+  }
+  return groups
+    .filter(g => g.opens && g.closes)
+    .map(g => `${g.first === g.last ? SHORT_DAY[g.first] : `${SHORT_DAY[g.first]}–${SHORT_DAY[g.last]}`} ${g.opens}–${g.closes}`)
+    .join(' · ');
+}
+
 const clock = /^([01]\d|2[0-3]):[0-5]\d$/;
 const minutes = (value: string) => Number(value.slice(0, 2)) * 60 + Number(value.slice(3));
 
@@ -60,7 +96,7 @@ function localDayAndMinutes(timeZone: string, now: Date): { index: number; curre
 /** Browser callers supply the clock; build/static views never compute current availability. */
 export function openingLabel(hours: readonly OpeningHours[], timeZone: string, now = new Date()): string {
   const fallback = 'See opening hours';
-  if (!timeZone) return fallback;
+  if (!timeZone || !hours.length) return fallback;
   validateHours(hours);
   const local = localDayAndMinutes(timeZone, now);
   if (!local) return fallback;
@@ -93,7 +129,7 @@ export function phoneHoursStatus(
   timeZone: string,
   now = new Date(),
 ): PhoneHoursStatus {
-  if (!timeZone) return { isOpen: null, label: 'Phone hours', todayWindow: null };
+  if (!timeZone || !hours.length) return { isOpen: null, label: 'Phone hours', todayWindow: null };
   validateHours(hours);
   const local = localDayAndMinutes(timeZone, now);
   if (!local) return { isOpen: null, label: 'Phone hours', todayWindow: null };

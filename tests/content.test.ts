@@ -12,10 +12,7 @@ test('business content has actionable required fields', () => {
     () => validateBusiness({ ...business, email: 'not-an-email' }),
     /business\.email/,
   );
-  assert.throws(
-    () => validateBusiness({ ...business, areaServed: [] }),
-    /areaServed/,
-  );
+  assert.doesNotThrow(() => validateBusiness({ ...business, phone: '', areaServed: [], hours: [] }));
 });
 
 test('services validate unique IDs, valid groups, integer prices and item-specific errors', () => {
@@ -117,12 +114,21 @@ test('structured data outputs HomeAndConstructionBusiness with areaServed and av
   const schema = businessStructuredData(plans, services);
   assert.equal(schema['@type'], 'HomeAndConstructionBusiness');
   assert.equal(schema.email, business.email);
-  assert.equal(schema.telephone, business.phone);
-  assert.deepEqual(
-    schema.areaServed.map(place => place.name),
-    business.areaServed,
-  );
-  assert.equal(schema.openingHoursSpecification.length, 6);
+  if (business.phone) {
+    assert.equal(schema.telephone, business.phone);
+  }
+  if (business.areaServed.length > 0) {
+    assert.deepEqual(
+      schema.areaServed?.map(place => place.name),
+      business.areaServed,
+    );
+  }
+  if (business.hours.length > 0) {
+    assert.equal(
+      schema.openingHoursSpecification?.length,
+      business.hours.filter(h => h.opens && h.closes).length,
+    );
+  }
   assert.equal(schema.hasOfferCatalog.itemListElement.length, plans.filter(p => p.available).length);
   assert.equal(schema.makesOffer.length, services.filter(s => s.available).length);
 

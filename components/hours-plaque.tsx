@@ -9,6 +9,7 @@ interface HoursPlaqueProps {
 
 /** Anodised bronze door-sign plaque showing all seven weekdays of phone hours and live open-now status. */
 export function HoursPlaque({ heading = 'Phone hours', compact = false }: HoursPlaqueProps) {
+  if (!business.hours.length) return null;
   return (
     <div className={`bronze-plaque ${compact ? 'p-5' : 'p-6 sm:p-7'}`}>
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-glass-edge pb-4">

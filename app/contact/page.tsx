@@ -42,7 +42,7 @@ export default function ContactPage() {
             </h2>
             <p className="mt-3 mb-6 text-sm text-muted">
               Every message is a quote enquiry — we&apos;ll reply within one working day with a quote and suggested dates.
-              Nothing is scheduled until we confirm by email or phone, and there is no upfront payment or deposit.
+              Nothing is scheduled until we confirm {business.phone ? 'by email or phone' : 'by email'}, and there is no upfront payment or deposit.
             </p>
 
             {hosted ? (
@@ -58,12 +58,18 @@ export default function ContactPage() {
                   The online enquiry form is not connected on this preview. Send your quote enquiry directly to{' '}
                   <a className="text-link font-semibold break-all" href={`mailto:${business.email}`}>
                     {business.email}
-                  </a>{' '}
-                  or call{' '}
-                  <a className="text-link font-mono font-semibold" href={telHref}>
-                    {business.phone}
-                  </a>{' '}
-                  during phone hours.
+                  </a>
+                  {business.phone ? (
+                    <>
+                      {' '}or call{' '}
+                      <a className="text-link font-mono font-semibold" href={telHref}>
+                        {business.phone}
+                      </a>{' '}
+                      during phone hours.
+                    </>
+                  ) : (
+                    '.'
+                  )}
                 </p>
                 <p className="mt-3 mb-0 font-mono text-xs text-muted">
                   We work up to {weatherLimits.maxReachStoreys} storeys ({weatherLimits.maxReachFeet} ft) and pause above {weatherLimits.maxWindMph} mph wind or below {weatherLimits.minTempF} °F.
@@ -77,7 +83,9 @@ export default function ContactPage() {
             {/* Direct email & phone bronze plaque */}
             <div className="bronze-plaque p-6">
               <p className="eyebrow">Direct contact</p>
-              <h2 className="mt-1 font-display text-2xl font-semibold text-ink">Email &amp; phone</h2>
+              <h2 className="mt-1 font-display text-2xl font-semibold text-ink">
+                {business.phone ? 'Email & phone' : 'Email'}
+              </h2>
 
               <div className="mt-4 space-y-3">
                 <div>
@@ -94,12 +102,14 @@ export default function ContactPage() {
                   <CopyEmail email={business.email} />
                 </div>
 
-                <div className="border-t border-glass-edge pt-3">
-                  <span className="mono-label block text-muted">Quote &amp; office phone</span>
-                  <a className="text-link mt-0.5 inline-block font-mono text-lg font-semibold" href={telHref}>
-                    {business.phone}
-                  </a>
-                </div>
+                {business.phone ? (
+                  <div className="border-t border-glass-edge pt-3">
+                    <span className="mono-label block text-muted">Quote &amp; office phone</span>
+                    <a className="text-link mt-0.5 inline-block font-mono text-lg font-semibold" href={telHref}>
+                      {business.phone}
+                    </a>
+                  </div>
+                ) : null}
               </div>
             </div>
 
@@ -123,17 +133,21 @@ export default function ContactPage() {
             <HoursPlaque heading="Phone hours" compact />
 
             {/* Service area list */}
-            <div className="border border-glass-edge bg-surface p-6">
-              <p className="eyebrow">Service area</p>
-              <h2 className="mt-1 font-display text-xl font-semibold text-ink">
-                {business.serviceRadiusNote}
-              </h2>
-              <ul className="m-0 mt-3 grid list-none grid-cols-2 gap-x-4 gap-y-1.5 p-0 font-mono text-xs text-ink">
-                {business.areaServed.map(area => (
-                  <li key={area}>{area}</li>
-                ))}
-              </ul>
-            </div>
+            {business.areaServed.length > 0 ? (
+              <div className="border border-glass-edge bg-surface p-6">
+                <p className="eyebrow">Service area</p>
+                {business.serviceRadiusNote ? (
+                  <h2 className="mt-1 font-display text-xl font-semibold text-ink">
+                    {business.serviceRadiusNote}
+                  </h2>
+                ) : null}
+                <ul className="m-0 mt-3 grid list-none grid-cols-2 gap-x-4 gap-y-1.5 p-0 font-mono text-xs text-ink">
+                  {business.areaServed.map(area => (
+                    <li key={area}>{area}</li>
+                  ))}
+                </ul>
+              </div>
+            ) : null}
           </aside>
         </div>
       </div>
